@@ -55,14 +55,14 @@ String normalizeNumberInput(String value) {
       .replaceAll('٬', '')
       .replaceAll('،', '.')
       .replaceAll('٫', '.')
-      .replaceAll(RegExp(r'[^0-9+\\-.]'), '');
+      .replaceAll(RegExp(r'[^0-9+\-.]'), '');
 }
 
 String formatInteger(num value) {
   final negative = value < 0;
   final digits = value.abs().round().toString();
   final grouped = digits.replaceAllMapped(
-    RegExp(r'\\B(?=(\\d{3})+(?!\\d))'),
+    RegExp(r'\B(?=(\d{3})+(?!\d))'),
     (match) => ',',
   );
   return formatDigits('${negative ? '-' : ''}$grouped');
@@ -77,7 +77,7 @@ String formatNumber(
   final fixed = value.abs().toStringAsFixed(safeDecimals);
   final parts = fixed.split('.');
   final integerPart = parts.first.replaceAllMapped(
-    RegExp(r'\\B(?=(\\d{3})+(?!\\d))'),
+    RegExp(r'\B(?=(\d{3})+(?!\d))'),
     (match) => ',',
   );
   var fraction = parts.length > 1 ? parts[1] : '';
