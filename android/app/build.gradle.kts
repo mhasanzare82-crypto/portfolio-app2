@@ -19,6 +19,7 @@ if (keystorePropertiesFile.exists()) {
 extensions.configure<com.android.build.api.dsl.ApplicationExtension>("android") {
     namespace = "com.example.helloworld"
     compileSdk = flutter.compileSdkVersion
+    // Match the highest NDK version required by the Android plugins.
     ndkVersion = "28.2.13676358"
 
     compileOptions {
