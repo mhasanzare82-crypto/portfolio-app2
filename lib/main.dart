@@ -5,9 +5,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/home_page.dart';
 import 'screens/theme_settings_page.dart';
 import 'screens/color_settings_page.dart';
+import 'utils/number_formatter.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await NumberFormatSettings.load();
 
   // Start loading the complete futures symbol list into memory immediately.
   LBankFuturesSymbolsService.instance.load().catchError((_) => <String>[]);
