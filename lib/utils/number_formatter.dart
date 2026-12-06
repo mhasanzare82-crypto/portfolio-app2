@@ -73,7 +73,7 @@ String formatNumber(
   int decimals = 2,
   bool trimTrailingZeros = true,
 }) {
-  final safeDecimals = decimals.clamp(0, 12);
+  final safeDecimals = decimals.clamp(0, 12).toInt();
   final fixed = value.abs().toStringAsFixed(safeDecimals);
   final parts = fixed.split('.');
   final integerPart = parts.first.replaceAllMapped(
